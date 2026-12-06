@@ -1,6 +1,6 @@
 id=ds-console
 name=Droidspaces Console
-version=v0.1.0
-versionCode=1
-author=Droidspaces Console
+version=v0.1.4
+versionCode=5
+author=Antigravity
 description=Lightweight Droidspaces container debug console & cross-device Web terminal daemon (LAN + PWA + KernelSU WebUI)

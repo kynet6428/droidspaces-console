@@ -81,18 +81,35 @@ $StageDir = Join-Path $AsciiTargetDir "ksu-stage"
 if (Test-Path $StageDir) { Remove-Item $StageDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path (Join-Path $StageDir "bin") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $StageDir "webroot") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $StageDir "META-INF\com\google\android") | Out-Null
 
 # Copy shell scripts with LF line endings so Android /system/bin/sh executes cleanly
-foreach ($name in @("module.prop", "service.sh", "action.sh")) {
+foreach ($name in @("module.prop", "customize.sh", "service.sh", "action.sh")) {
     $content = (Get-Content (Join-Path $KsuDir $name) -Raw) -replace "`r`n", "`n"
     [System.IO.File]::WriteAllText((Join-Path $StageDir $name), $content, (New-Object System.Text.UTF8Encoding($false)))
+}
+foreach ($meta in @("META-INF\com\google\android\update-binary", "META-INF\com\google\android\updater-script")) {
+    $content = (Get-Content (Join-Path $KsuDir $meta) -Raw) -replace "`r`n", "`n"
+    [System.IO.File]::WriteAllText((Join-Path $StageDir $meta), $content, (New-Object System.Text.UTF8Encoding($false)))
 }
 Copy-Item (Join-Path $KsuDir "webroot\index.html") (Join-Path $StageDir "webroot\index.html") -Force
 Copy-Item $OutBin (Join-Path $StageDir "bin\ds-console") -Force
 
 $ZipPath = Join-Path $DistDir "ds-console-ksu-module.zip"
 if (Test-Path $ZipPath) { Remove-Item $ZipPath -Force }
-Compress-Archive -Path (Join-Path $StageDir "*") -DestinationPath $ZipPath -Force
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = [System.IO.Compression.ZipFile]::Open($ZipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem $StageDir -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($StageDir.Length + 1).Replace('\', '/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+            $zip, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal
+        ) | Out-Null
+    }
+} finally {
+    $zip.Dispose()
+}
 
 Write-Host "==> Build complete!" -ForegroundColor Green
 Write-Host "    Standalone binary : $OutBin"

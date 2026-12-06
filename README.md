@@ -98,7 +98,7 @@ powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1 -Install
 
 ## 贡献者
 
-- **Antigravity** (Google DeepMind) — 架构设计、Rust 后端引擎、React/xterm.js 前端界面、Android 原生封装与真机测试验证
+- **Gemini / Antigravity** (Google DeepMind) — 架构设计、Rust 后端引擎、React/xterm.js 前端界面、Android 原生封装与真机测试验证
 
 ## License
 
