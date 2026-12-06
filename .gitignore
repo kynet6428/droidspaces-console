@@ -1,0 +1,23 @@
+# Build artifacts & dependencies
+/dist/
+/frontend/node_modules/
+/frontend/dist/
+/backend/target/
+/ds-console-data/
+
+# Signing keys & local secrets
+*.jks
+*.keystore
+initial_password.txt
+config.json
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Unrelated local workspace folders
+/ksu-env-hide/
+/scripts/build-env-hide.ps1

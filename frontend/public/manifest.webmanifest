@@ -1,0 +1,18 @@
+{
+  "name": "Droidspaces Console",
+  "short_name": "DS Console",
+  "description": "Droidspaces 容器调试控制台与跨设备 Web 终端",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b101b",
+  "theme_color": "#0b101b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
